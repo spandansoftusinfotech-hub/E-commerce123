@@ -13,7 +13,6 @@ function signToken(user) {
     { expiresIn: JWT_EXPIRES_IN }
   );
 }
-//my name is spandan
 
 // Middleware: require a valid token. Attaches req.user = { id, role, name }.
 function authenticate(req, res, next) {
