@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spandan Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🛒 Spandan Shop</div>
+    <div id="userBox" class="userbox hidden">
+      <span id="userLabel"></span>
+      <button id="logoutBtn" class="btn btn-ghost">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- AUTH VIEW -->
+    <section id="authView" class="card auth-card">
+      <div class="tabs">
+        <button class="tab active" data-tab="login">Login</button>
+        <button class="tab" data-tab="register">Register</button>
+      </div>
+
+      <form id="loginForm" class="form">
+        <h2>Welcome back</h2>
+        <label>Email <input type="email" name="email" required placeholder="admin@shop.com" /></label>
+        <label>Password <input type="password" name="password" required placeholder="admin123" /></label>
+        <button class="btn btn-primary" type="submit">Login</button>
+        <p class="hint">Demo: admin@shop.com / admin123 &middot; client@shop.com / client123 &middot; supplier1@shop.com … supplier5@shop.com / supplier123</p>
+      </form>
+
+      <form id="registerForm" class="form hidden">
+        <h2>Create an account</h2>
+        <label>Name <input type="text" name="name" required /></label>
+        <label>Email <input type="email" name="email" required /></label>
+        <label>Password <input type="password" name="password" required minlength="6" /></label>
+        <label>I am a
+          <select name="role" required>
+            <option value="client">Client (I want to buy)</option>
+            <option value="supplier">Supplier (I want to sell)</option>
+          </select>
+        </label>
+        <button class="btn btn-primary" type="submit">Register</button>
+      </form>
+    </section>
+
+    <!-- DASHBOARD VIEW -->
+    <section id="dashView" class="hidden">
+      <div id="dashContent"></div>
+    </section>
+
+    <div id="toast" class="toast hidden"></div>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

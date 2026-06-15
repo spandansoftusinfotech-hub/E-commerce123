@@ -1,0 +1,209 @@
+/* ===========================================================================
+   Spandan Shop — warm "skin shade" theme
+   =========================================================================== */
+:root {
+  /* skin / nude / warm palette */
+  --skin-1: #fdeadd;   /* lightest */
+  --skin-2: #f7d9c4;   /* mid */
+  --skin-3: #eec3a6;   /* deeper */
+  --card: #fffaf6;     /* warm white card */
+  --ink: #4a3327;      /* warm dark brown text */
+  --muted: #9a8474;    /* muted brown */
+  --primary: #c87a4f;  /* terracotta */
+  --primary-dark: #ab6440;
+  --accent: #e0a26b;   /* caramel accent */
+  --border: #efdccb;
+  --ok: #2f9e6f;
+  --warn: #c68a2e;
+  --danger: #d05a4e;
+  --shadow: 0 10px 30px rgba(120, 75, 45, 0.12);
+  --shadow-sm: 0 4px 14px rgba(120, 75, 45, 0.08);
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--ink);
+  min-height: 100vh;
+  /* skin-shade background */
+  background:
+    radial-gradient(1200px 600px at 100% -10%, rgba(224, 162, 107, 0.35), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(238, 195, 166, 0.45), transparent 55%),
+    linear-gradient(160deg, var(--skin-1) 0%, var(--skin-2) 55%, var(--skin-3) 100%);
+  background-attachment: fixed;
+}
+
+/* ---- Top bar -------------------------------------------------------------- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 28px;
+  background: rgba(255, 250, 246, 0.75);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(239, 220, 203, 0.8);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.brand {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 0.3px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.userbox { display: flex; align-items: center; gap: 14px; }
+
+.container { max-width: 1060px; margin: 28px auto; padding: 0 18px; }
+
+/* ---- Cards ---------------------------------------------------------------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+}
+
+.auth-card {
+  max-width: 440px;
+  margin: 6vh auto;
+  padding: 30px;
+  box-shadow: var(--shadow);
+}
+.auth-card::before {
+  content: '🛍️';
+  display: block;
+  text-align: center;
+  font-size: 2.4rem;
+  margin-bottom: 6px;
+}
+
+.tabs { display: flex; gap: 8px; margin-bottom: 20px; background: #f6e7da; padding: 6px; border-radius: 12px; }
+.tab {
+  flex: 1; padding: 11px; border: none; background: transparent;
+  border-radius: 9px; cursor: pointer; font-weight: 600; color: var(--muted);
+  font-family: inherit; transition: all 0.2s ease;
+}
+.tab.active { background: var(--card); color: var(--primary); box-shadow: var(--shadow-sm); }
+
+/* ---- Forms ---------------------------------------------------------------- */
+.form { display: flex; flex-direction: column; gap: 14px; }
+.form h2 { margin: 0 0 4px; font-family: 'Playfair Display', serif; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; color: var(--muted); font-weight: 500; }
+input, select, textarea {
+  padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 11px;
+  font-size: 1rem; font-family: inherit; color: var(--ink); background: #fffdfb;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(224, 162, 107, 0.18);
+}
+.hint { font-size: 0.76rem; color: var(--muted); margin: 6px 0 0; line-height: 1.5; }
+
+/* ---- Buttons -------------------------------------------------------------- */
+.btn {
+  padding: 11px 18px; border-radius: 11px; border: none; cursor: pointer;
+  font-weight: 600; font-size: 0.95rem; font-family: inherit;
+  transition: transform 0.12s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff; box-shadow: 0 6px 16px rgba(200, 122, 79, 0.32);
+}
+.btn-primary:hover { box-shadow: 0 9px 22px rgba(200, 122, 79, 0.42); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn-ghost { background: #fff; border: 1.5px solid var(--border); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--accent); }
+.btn-sm { padding: 7px 12px; font-size: 0.82rem; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { background: #b94a3f; }
+
+.hidden { display: none !important; }
+
+/* ---- Product grid --------------------------------------------------------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+
+.product {
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 18px;
+  background: var(--card); display: flex; flex-direction: column; gap: 8px;
+  box-shadow: var(--shadow-sm); transition: transform 0.18s ease, box-shadow 0.18s ease;
+  position: relative; overflow: hidden;
+}
+.product::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+.product:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.product h4 { margin: 4px 0 0; font-size: 1.05rem; }
+.price { color: var(--primary); font-weight: 700; font-size: 1.15rem; }
+.muted { color: var(--muted); font-size: 0.85rem; }
+
+.row { display: flex; gap: 18px; flex-wrap: wrap; }
+.col { flex: 1; min-width: 280px; }
+
+.section-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
+.section-title h3 { margin: 0; font-family: 'Playfair Display', serif; font-size: 1.25rem; }
+
+/* ---- Tables --------------------------------------------------------------- */
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+th { color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.5px; }
+
+/* ---- Badges & pills ------------------------------------------------------- */
+.badge { padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; text-transform: capitalize; }
+.badge.pending { background: #fcefd2; color: var(--warn); }
+.badge.accepted { background: #d9ecff; color: #2b6fb8; }
+.badge.shipped { background: #ece3fb; color: #7c54c7; }
+.badge.delivered { background: #d6f3e3; color: var(--ok); }
+.badge.cancelled { background: #fbdedb; color: var(--danger); }
+
+.pill { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; padding: 3px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; }
+
+/* ---- Notifications -------------------------------------------------------- */
+.notif { padding: 13px 15px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; background: var(--card); box-shadow: var(--shadow-sm); }
+.notif.unread { border-left: 4px solid var(--primary); background: #fdf2e9; }
+
+/* ---- Sub-navigation tabs -------------------------------------------------- */
+.tabbar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+.tabbar button {
+  padding: 9px 16px; border: 1px solid var(--border); background: rgba(255,250,246,0.7); border-radius: 11px;
+  cursor: pointer; font-weight: 600; color: var(--muted); font-family: inherit;
+  transition: all 0.18s ease;
+}
+.tabbar button:hover { border-color: var(--accent); color: var(--primary); }
+.tabbar button.active {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff; border-color: transparent; box-shadow: 0 6px 16px rgba(200, 122, 79, 0.3);
+}
+
+/* ---- Toast ---------------------------------------------------------------- */
+.toast {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+  background: var(--ink); color: #fff; padding: 13px 22px; border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.25); z-index: 50; font-weight: 500;
+}
+.toast.error { background: var(--danger); }
+
+.cart-line { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.cart-line input { width: 72px; }
+
+hr { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
+
+/* ---- Small screens -------------------------------------------------------- */
+@media (max-width: 600px) {
+  .topbar { padding: 14px 18px; }
+  .brand { font-size: 1.25rem; }
+  .container { margin: 18px auto; }
+}
